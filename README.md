@@ -231,34 +231,34 @@ Avoid locale-specific strings. If you must use a string, include a timezone suff
 #### Do's
 
 ```python
-import datetime
+import datetime as dt
 
 # base case
-created_at: datetime.datetime = datetime.datetime.now(tz=datetime.timezone.utc)
+created_at: dt.datetime = dt.datetime.now(tz=dt.timezone.utc)
 
 # local date with timezone
-created_at_europe_berlin: datetime.date = datetime.date.today()
-created_at_utc: datetime.date = datetime.date.today()
+created_at_europe_berlin: dt.date = dt.date.today()
+created_at_utc: dt.date = dt.date.today()
 
 # UNIX Epoch timestamp
-created_at_ts: float = datetime.datetime.now(tz=datetime.timezone.utc).timestamp()
+created_at_ts: float = dt.datetime.now(tz=dt.timezone.utc).timestamp()
 # ISO 8601 string with timezone
-created_at_iso: str = datetime.datetime.now(tz=datetime.timezone.utc).isoformat()
+created_at_iso: str = dt.datetime.now(tz=dt.timezone.utc).isoformat()
 ```
 
 #### Don'ts
 
 ```python
-import datetime
+import datetime as dt
 
 # present tense
-start = datetime.datetime.now(tz=datetime.timezone.utc)
+start = dt.datetime.now(tz=dt.timezone.utc)
 
 # no event suffix
-created = datetime.datetime.now()
+created = dt.datetime.now()
 
 # naive datetime
-created_at: datetime.datetime = datetime.datetime.now()
+created_at: dt.datetime = dt.datetime.now()
 ```
 
 ### Durations and intervals
@@ -268,10 +268,10 @@ Durations are either unambiguously typed (`timedelta` in Python, `Duration` in J
 #### Do's
 
 ```python
-import datetime
+import datetime as dt
 
 # typed duration
-timeout: datetime.timedelta = datetime.timedelta(seconds=30)
+timeout: dt.timedelta = dt.timedelta(seconds=30)
 # unit suffix
 timeout_secs: int = 30
 timeout_ms: int = 30000
@@ -293,6 +293,8 @@ timeout: int = 30
 [![Nomenclature](https://imgs.xkcd.com/comics/nomenclature.png)](https://xkcd.com/1221/)
 
 **Do not use abbreviations!** Unless they are technical acronyms universally known outside your team's domain (`HTML`, `URL`). Use them only when more common than the full term.
+
+A notable exception is Python's `datetime` module. It contains a class also named `datetime`, so `datetime.datetime` hides which part is the module and which is the class. Write `import datetime as dt` and `dt.datetime`, so a reader always knows what is what. The official documentation encourages this alias.
 
 ### Do's
 
