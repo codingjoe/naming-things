@@ -263,7 +263,7 @@ created_at: dt.datetime = dt.datetime.now()
 
 ### Durations and intervals
 
-Durations are either unambiguously typed (`timedelta` in Python, `Duration` in Java) or carry a unit suffix (`secs`, `ms`, `mins`, `hours`, `days`).
+Use the language's discrete duration type (`timedelta` in Python, `Duration` in Java). Fall back on unit suffixes (`secs`, `ms`, `mins`, `hours`, `days`) when the language does not offer a discrete duration type.
 
 Do not use `None` to express a duration behavior. Use a named sentinel such as `FOREVER` or a named duration such as `IMMEDIATELY = dt.timedelta(0)`.
 
@@ -272,20 +272,27 @@ Do not use `None` to express a duration behavior. Use a named sentinel such as `
 ```python
 import datetime as dt
 
-# typed duration
+# discrete duration type
 timeout: dt.timedelta = dt.timedelta(seconds=30)
 # named duration behavior
 timeout: dt.timedelta | Sentinel = FOREVER
-# unit suffix
-timeout_secs: int = 30
-timeout_ms: int = 30000
+```
+
+```javascript
+// fallback: unit suffix when the language has no discrete duration type
+const timeoutSecs = 30
+const timeoutMs = 30000
 ```
 
 #### Don'ts
 
 ```python
-# no interval specific type or unit
+# no duration type or unit suffix
 timeout: int = 30
+
+# unit suffix when a discrete duration type exists
+timeout_secs: int = 30
+
 # ambiguous duration behavior
 timeout: dt.timedelta | None = None
 ```
