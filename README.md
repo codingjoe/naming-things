@@ -28,6 +28,7 @@ description: Naming conventions for classes, functions, variables, unit tests, t
 <!-- mdformat-toc start --slug=github --no-anchors --maxlevel=2 --minlevel=2 -->
 
 - [Classes and Functions](#classes-and-functions)
+- [Explicit Failure Modes](#explicit-failure-modes)
 - [Unit Tests](#unit-tests)
 - [Time](#time)
 - [Abbreviations](#abbreviations)
@@ -133,6 +134,41 @@ Avoid object names in method names. The method is probably on the wrong class. U
 ### Variables
 
 Avoid variables used only once. If a value is asserted or returned immediately, use it inline.
+
+## Explicit Failure Modes
+
+Raise an exception when a function cannot complete. Do not return `None` to signal an implicit failure. Follow EAFP (Easier to Ask for Forgiveness than Permission): assume success and catch exceptions instead of checking return values for `None`.
+
+### Do's
+
+```python
+class UserRepository:
+    def fetch(self, user_id: int) -> User:
+        if user_id <= 0:
+            raise ValueError("User ID must be positive.")
+        return self.database.fetch(user_id)
+
+
+try:
+    user = repository.fetch(1)
+except ValueError:
+    ...
+```
+
+### Don'ts
+
+```python
+class UserRepository:
+    def fetch(self, user_id: int) -> User | None:
+        if user_id <= 0:
+            return None
+        return self.database.fetch(user_id)
+
+
+user = repository.fetch(1)
+if user is None:
+    ...
+```
 
 ## Unit Tests
 
