@@ -276,8 +276,8 @@ timeout: dt.timedelta = dt.timedelta(seconds=30)
 
 ```javascript
 // fallback: unit suffix when the language has no discrete duration type
-const timeoutSecs = 30;
-const timeoutMs = 30000;
+const timeoutSecs = 30
+const timeoutMs = 30000
 ```
 
 #### Don'ts
