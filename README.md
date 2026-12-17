@@ -301,6 +301,8 @@ created_at: dt.datetime = dt.datetime.now()
 
 Use the language's discrete duration type (`timedelta` in Python, `Duration` in Java). Fall back on unit suffixes (`secs`, `ms`, `mins`, `hours`, `days`) when the language does not offer a discrete duration type.
 
+Do not use `None` to express a duration behavior. Use a named sentinel such as `FOREVER` or a named duration such as `IMMEDIATELY = dt.timedelta(0)`.
+
 #### Do's
 
 ```python
@@ -308,6 +310,8 @@ import datetime as dt
 
 # discrete duration type
 timeout: dt.timedelta = dt.timedelta(seconds=30)
+# named duration behavior
+timeout: dt.timedelta | Sentinel = FOREVER
 ```
 
 ```javascript
@@ -324,6 +328,9 @@ timeout: int = 30
 
 # unit suffix when a discrete duration type exists
 timeout_secs: int = 30
+
+# ambiguous duration behavior
+timeout: dt.timedelta | None = None
 ```
 
 ## Abbreviations
