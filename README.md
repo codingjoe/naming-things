@@ -265,7 +265,7 @@ created_at: dt.datetime = dt.datetime.now()
 
 Durations are either unambiguously typed (`timedelta` in Python, `Duration` in Java) or carry a unit suffix (`secs`, `ms`, `mins`, `hours`, `days`).
 
-Do not use `None` to express a duration behavior. Use a named sentinel such as `DEFAULT`, `FOREVER`, or `IMMEDIATELY`.
+Do not use `None` to express a duration behavior. Use a named sentinel such as `FOREVER` or `IMMEDIATELY`.
 
 #### Do's
 
