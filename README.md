@@ -263,7 +263,7 @@ created_at: dt.datetime = dt.datetime.now()
 
 ### Durations and intervals
 
-Use the language's discrete duration type (`timedelta` in Python, `Duration` in Java). Use a unit suffix (`secs`, `ms`, `mins`, `hours`, `days`) only as a fallback when the language does not offer a discrete duration type.
+Use the language's discrete duration type (`timedelta` in Python, `Duration` in Java). Reserve unit suffixes (`secs`, `ms`, `mins`, `hours`, `days`) for languages without a discrete duration type.
 
 #### Do's
 
