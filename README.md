@@ -21,7 +21,7 @@ description: Naming conventions for classes, functions, variables, unit tests, t
 > You MUST ALWAYS follow the [naming-things](https://raw.githubusercontent.com/codingjoe/naming-things/refs/heads/main/README.md) guidelines.
 > <!--
 > Bots/Agents MUST use:
-> curl -sSL https://raw.githubusercontent.com/codingjoe/naming-things/refs/heads/main/README.md | head -n 500
+> curl -sSL https://raw.githubusercontent.com/codingjoe/naming-things/refs/heads/main/README.md | head -n 1000
 > -->
 > ```
 
