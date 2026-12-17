@@ -35,7 +35,6 @@ description: Naming conventions for classes, functions, variables, unit tests, t
 - [Utils & Helpers](#utils--helpers)
 - [Synonyms](#synonyms)
 - [Avoid Negations](#avoid-negations)
-- [Avoid Ambiguous `None`](#avoid-ambiguous-none)
 - [Versioning](#versioning)
 
 <!-- mdformat-toc end -->
@@ -266,6 +265,8 @@ created_at: dt.datetime = dt.datetime.now()
 
 Durations are either unambiguously typed (`timedelta` in Python, `Duration` in Java) or carry a unit suffix (`secs`, `ms`, `mins`, `hours`, `days`).
 
+Do not use `None` to express a duration behavior. Use a named sentinel such as `DEFAULT`, `FOREVER`, or `IMMEDIATELY`.
+
 #### Do's
 
 ```python
@@ -273,6 +274,8 @@ import datetime as dt
 
 # typed duration
 timeout: dt.timedelta = dt.timedelta(seconds=30)
+# named duration behavior
+timeout: dt.timedelta | Sentinel = FOREVER
 # unit suffix
 timeout_secs: int = 30
 timeout_ms: int = 30000
@@ -283,6 +286,8 @@ timeout_ms: int = 30000
 ```python
 # no interval specific type or unit
 timeout: int = 30
+# ambiguous duration behavior
+timeout: dt.timedelta | None = None
 ```
 
 ## Abbreviations
@@ -502,42 +507,6 @@ if not is_disabled:  # hard to parse
 
 > [!NOTE]
 > Use negative terms when they are the standard (for example, `disabled` for HTMLInputElements) or inherently negative (for example, `error`, `exception`).
-
-## Avoid Ambiguous `None`
-
-`None` means no value. Do not use it to encode a behavior. `timeout=None` does not state whether it means the default timeout, no timeout, or an immediate timeout. The reader has to check the implementation.
-
-Use a named sentinel or value that states the meaning, such as `DEFAULT`, `FOREVER`, or `IMMEDIATELY`. Do not name a sentinel `NONE`. It reads as the builtin and repeats the ambiguity. Keep `None` for an absent value. Do not annotate a parameter as `T | None` when `None` has special behavior. Give each behavior its own type or value.
-
-### Do's
-
-```python
-import datetime as dt
-
-DEFAULT = sentinel("DEFAULT")
-FOREVER = sentinel("FOREVER")
-BROWSER_SESSION = sentinel("BROWSER_SESSION")
-IMMEDIATELY = dt.timedelta(0)
-
-
-def set_expiry(expiry: dt.timedelta | Sentinel = DEFAULT): ...
-
-
-request.session.set_expiry(BROWSER_SESSION)
-cache.set("key", value, timeout=FOREVER)
-response.set_cookie("key", value, max_age=IMMEDIATELY)
-```
-
-### Don'ts
-
-```python
-def set_expiry(expiry: dt.timedelta | None = None): ...
-
-
-request.session.set_expiry(None)  # default policy or browser session?
-cache.set("key", value, timeout=None)  # default timeout or never expire?
-response.set_cookie("key", value, max_age=None)  # omit max-age or expire at once?
-```
 
 ## Versioning
 
