@@ -29,6 +29,7 @@ description: Naming conventions for classes, functions, variables, unit tests, t
 
 - [Classes and Functions](#classes-and-functions)
 - [Explicit Failure Modes](#explicit-failure-modes)
+- [Conditional Branches](#conditional-branches)
 - [Unit Tests](#unit-tests)
 - [Time](#time)
 - [Abbreviations](#abbreviations)
@@ -168,6 +169,44 @@ class UserRepository:
 user = repository.fetch(1)
 if user is None:
     ...
+```
+
+## Conditional Branches
+
+Use conditional branches for expected behavior only. All branches must describe expected behavior, not exceptions. For exceptions, follow EAFP and raise or catch errors instead of branching.
+
+When branching on a multi-value enum, use `match`/`case` or `switch`/`case`, depending on the language. Give each enum value a clear branch, so the logic for every value is visible in one place. Use enum members for case values instead of literals. Do not chain `if`/`elif` comparisons on the same value.
+
+### Do's
+
+```python
+from http import HTTPMethod
+
+
+def handle_crud(request: Request) -> None:
+    match request.method:
+        case HTTPMethod.POST:
+            ...
+        case HTTPMethod.GET:
+            ...
+        case HTTPMethod.PUT:
+            ...
+        case HTTPMethod.DELETE:
+            ...
+```
+
+### Don'ts
+
+```python
+def handle_crud(request: Request) -> None:
+    if request.method == "POST":
+        ...
+    elif request.method == "GET":
+        ...
+    elif request.method == "PUT":
+        ...
+    elif request.method == "DELETE":
+        ...
 ```
 
 ## Unit Tests
