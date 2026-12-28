@@ -299,7 +299,7 @@ _[Time zones are hard](https://www.youtube.com/watch?v=-5wpm-gesOY); do not make
 
 Points in time carry an `at` suffix to mark a specific moment, not a duration or interval. They must use the language's date type (`datetime` in Python, `Date` in JavaScript) and be timezone-aware.
 
-Name dates in the past tense (`created_at`, `updated_at`, `deleted_at`), even future events (`scheduled_at`, `expired_at`). Time passes. Every event is in the past by the time you debug.
+Name dates in the past tense (`created_at`, `updated_at`, `deleted_at`), even future events (`scheduled_at`, `expired_at`). By the time you debug, all events are in the past.
 
 Avoid locale-specific strings. If you must use a string, include a timezone suffix. Suffix dates according to their [IANA timezone](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones).
 
@@ -434,7 +434,7 @@ A notable exception is Python's `datetime` module. It contains a class also name
 
 ### Units
 
-Add an explicit unit suffix to all measurements, using [SI unit symbols](https://en.wikipedia.org/wiki/International_System_of_Units#Unit_symbols) for brevity. For persisted metrics, prefer SI (metric) units over [freedom units](https://en.wiktionary.org/wiki/freedom_units). They are the international standard and make conversions easier.
+Add an explicit unit suffix to all measurements, using [SI unit symbols](https://en.wikipedia.org/wiki/International_System_of_Units#Unit_symbols) for brevity. For persisted metrics, prefer SI (metric) units over [freedom units](https://en.wiktionary.org/wiki/freedom_units). They are the international standard and use decimal prefixes for conversions.
 
 #### Do's
 
@@ -517,12 +517,12 @@ Here is a non-exhaustive list of common synonyms and their preferred alternative
 | data/info/information       | data      |
 | value/val/amount            | value     |
 | list/array/collection       | list      |
-| cleanse/normalize           | sanitize  |
 | start/begin/initiate        | start     |
 | stop/end/terminate          | stop      |
-| countless/myriad            | multiple  |
 
 Be specific and avoid vague terms. For example, instead of `number`, use `count`, `index`, or `mean`.
+
+Use `multiple` for an unknown count, and a specific number when known.
 
 Here is a non-exhaustive list of ambiguous terms and their preferred alternatives:
 
@@ -545,11 +545,11 @@ Some terms have contextual meanings and are used explicitly in those contexts.
 #### Set vs. Send
 
 - **Set**: Use for assigning values to variables, properties, or configurations.
-- **Send**: Use for transmitting data or messages over a network or between components. If HTTP is involved, always use the matching request method (for example, `post()`, `put()`).
+- **Send**: Use for transmitting data or messages over a network or between components. If HTTP is involved, always use the HTTP method that matches the operation (for example, `post()`, `put()`).
 
 ## Avoid Negations
 
-Use positive language. `if (is_enabled)` is clearer than `if (!is_disabled)`.
+Use positive language. Prefer `if (is_enabled)` over `if (!is_disabled)`.
 
 ### Do's
 
@@ -580,7 +580,6 @@ if not is_disabled:  # hard to parse
 | avoid          | allow     |
 | fail           | succeed   |
 | missing        | present   |
-| wrong          | right     |
 | unavailable    | available |
 | inactive       | active    |
 | prohibited     | permitted |
@@ -612,4 +611,4 @@ Do not invent your own versioning scheme.
 # License
 
 This work is licensed under a [CC0 1.0 Universal License](https://creativecommons.org/publicdomain/zero/1.0/).
-Do with it as you please. Feel free to leave a star on [GitHub](https://github.com/codingjoe/naming-things) if you find it useful. Thanks \<3
+Do with it as you please. Leave a star on [GitHub](https://github.com/codingjoe/naming-things) if you find it useful. Thanks \<3
