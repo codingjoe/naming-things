@@ -19,17 +19,6 @@ jobs:
       - uses: codingjoe/word-weasel@v1
         with:
           text: ${{ github.event.pull_request.title }}
-          ignore: |
-            clean
-            clearer
-            correct
-            everything
-            many
-            maybe
-            numerous
-            probably
-            several
-            simplify
   pr-body:
     name: "PR Body"
     runs-on: ubuntu-latest
@@ -39,17 +28,6 @@ jobs:
       - uses: codingjoe/word-weasel@v1
         with:
           text: ${{ github.event.pull_request.body }}
-          ignore: |
-            clean
-            clearer
-            correct
-            everything
-            many
-            maybe
-            numerous
-            probably
-            several
-            simplify
   docs:
     name: "Docs"
     runs-on: ubuntu-latest
@@ -66,12 +44,7 @@ jobs:
           text: ${{ steps.docs.outputs.docs }}
           ignore: |
             clean
-            clearer
             correct
-            everything
             many
-            maybe
             numerous
-            probably
             several
-            simplify
